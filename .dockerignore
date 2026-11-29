@@ -1,0 +1,18 @@
+# Not in the image. dockerbuild.sh also applies these patterns to the tar stream.
+node_modules/
+**/node_modules/
+.git/
+.claude/
+data/
+.env
+.env.*
+build/
+out/
+tmp/
+packages/*/.types/
+root/lib/
+root/public/assets/
+**/*.tsbuildinfo
+**/*.log
+dockerbuild.sh
+docker-compose*.yaml

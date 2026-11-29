@@ -1,8 +1,9 @@
+# Compose file for the TrueNAS. dockerbuild.sh builds both images on the NAS
+# and copies this file to REMOTE_DIR (the folder with .env and data/).
 services:
   keybr:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: keybrcom-keybr:latest
+    pull_policy: never
     env_file: .env
     volumes:
       - ./data:/root/.local/state/keybr
@@ -11,9 +12,8 @@ services:
     restart: unless-stopped
 
   dashboard:
-    build:
-      context: .
-      dockerfile: dashboard.Dockerfile
+    image: keybrcom-dashboard:latest
+    pull_policy: never
     volumes:
       - ./data:/data
     environment:
